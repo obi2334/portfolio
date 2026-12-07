@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Obi Emmanuel - Software developer and AI integration engineer in Lagos, Nigeria.">
+<title>Obi Emmanuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}img{max-width:100%}
+/* Layout: dark full-width hero with portrait, then a single-column "build log": featured AI project, project index, skills, experience, contact. */
+:root {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --ink: #12302b;
+  --muted: #536a65;
+  --line: #d5e0dc;
+  --accent: #0f7a63;
+  --accent-soft: #dcefe8;
+  --marigold: #c98a12;
+  --marigold-soft: #fbefd5;
+  --hero-bg: #0b1714;
+  --hero-ink: #eef5f2;
+  --hero-muted: #9fb8b1;
+  --hero-accent: #4cc9a6;
+  --hero-gold: #f0b443;
+  --shadow: 0 18px 40px -22px rgba(18, 48, 43, .45);
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1d1a; --surface: #152824; --ink: #e4efeb; --muted: #9db3ad; --line: #24403a;
+    --accent: #4cc9a6; --accent-soft: #163a31; --marigold: #f0b443; --marigold-soft: #3a2c10;
+    --shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1d1a; --surface: #152824; --ink: #e4efeb; --muted: #9db3ad; --line: #24403a;
+  --accent: #4cc9a6; --accent-soft: #163a31; --marigold: #f0b443; --marigold-soft: #3a2c10;
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
+.label {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--hero-bg); color: var(--hero-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+  padding-bottom: 64px;
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .55;
+}
+.hero::before { width: 460px; height: 460px; background: #0f7a63; top: -140px; right: 8%; }
+.hero::after { width: 360px; height: 360px; background: #6b4a0c; bottom: -160px; left: -80px; opacity: .45; }
+.grid-lines {
+  position: absolute; inset: 0; z-index: -1; opacity: .07;
+  background-image: linear-gradient(var(--hero-ink) 1px, transparent 1px), linear-gradient(90deg, var(--hero-ink) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+}
+nav.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 8px 40px; }
+.mark { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--hero-ink); text-decoration: none; letter-spacing: -.01em; }
+.mark span { color: var(--hero-accent); }
+.navlinks { display: flex; gap: 22px; font-size: 14px; }
+.navlinks a { color: var(--hero-muted); text-decoration: none; }
+.navlinks a:hover { color: var(--hero-ink); }
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+.hero-text { display: grid; gap: 22px; min-width: 0; }
+.status {
+  display: inline-flex; align-items: center; gap: 10px; width: fit-content;
+  font-family: var(--mono); font-size: 13px; color: var(--hero-ink);
+  border: 1px solid rgba(76, 201, 166, .4); background: rgba(76, 201, 166, .1);
+  padding: 6px 14px; border-radius: 999px;
+}
+.dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--hero-accent); }
+.dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--hero-accent); }
+.hero h1 { font-size: clamp(48px, 8.5vw, 96px); font-weight: 800; letter-spacing: -.03em; line-height: .95; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .line > span { display: inline-block; }
+.hero h1 .line:last-child > span { color: var(--hero-accent); }
+.role { font-family: var(--mono); font-size: 16px; color: var(--hero-muted); margin: 0; min-height: 1.6em; }
+.role .rot { color: var(--hero-gold); }
+.role .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--hero-gold); vertical-align: -2px; margin-left: 3px; }
+.lede { font-size: 18px; max-width: 54ch; margin: 0; color: #cfe0db; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px;
+  font-weight: 600; font-size: 15px; text-decoration: none; color: var(--hero-ink);
+  border: 1.5px solid rgba(238, 245, 242, .35); overflow: hidden;
+}
+.btn.primary { background: var(--hero-accent); color: #06201a; border-color: var(--hero-accent); }
+.btn:hover { border-color: var(--hero-ink); }
+.btn .arr { display: inline-block; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 36px; padding: 6px 0 0; margin: 0; list-style: none; font-size: 13px; color: var(--hero-muted); }
+.facts strong { color: var(--hero-ink); font-family: var(--display); font-size: 26px; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.portrait { position: relative; justify-self: center; width: min(100%, 360px); }
+.frame {
+  position: relative; border-radius: 200px 200px 22px 22px; padding: 4px;
+  background: conic-gradient(from var(--ang, 0deg), #4cc9a6, #f0b443, #0f7a63, #4cc9a6);
+}
+.frame img {
+  display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: center 20%;
+  border-radius: 196px 196px 18px 18px; background: #0b1714;
+}
+.chip {
+  position: absolute; font-family: var(--mono); font-size: 12px; white-space: nowrap;
+  background: rgba(11, 23, 20, .82); color: var(--hero-ink); backdrop-filter: blur(6px);
+  border: 1px solid rgba(238, 245, 242, .2); padding: 7px 12px; border-radius: 10px;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .7);
+}
+.chip b { color: var(--hero-accent); font-weight: 500; }
+.chip.c1 { top: 18%; left: -14%; }
+.chip.c2 { top: 52%; right: -12%; }
+.chip.c3 { bottom: 8%; left: -8%; }
+.chip.c3 b { color: var(--hero-gold); }
+
+/* ---------- Sections ---------- */
+section { padding-block: 64px; }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(30px, 4.5vw, 42px); font-weight: 800; letter-spacing: -.02em; }
+.sec-head h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--marigold); margin-top: 10px; }
+
+/* Featured */
+.featured {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 1.2fr 1fr; overflow: hidden;
+}
+.featured > div { padding: 32px; min-width: 0; }
+.featured h3 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 800; margin-block: 8px 12px; letter-spacing: -.01em; }
+.featured p { margin: 0; }
+.flow { background: var(--accent-soft); display: grid; gap: 8px; align-content: center; }
+.flow .label { margin-bottom: 6px; }
+.step {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px;
+  font-size: 14px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center;
+}
+.step b { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 500; }
+.arrow { text-align: center; color: var(--accent); font-family: var(--mono); line-height: 1; font-size: 14px; }
+.pfl { display: grid; gap: 6px; margin: 16px 0; padding-left: 18px; }
+
+/* Projects */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 55%);
+  opacity: 0;
+}
+.card > * { position: relative; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card h3 { font-size: 24px; font-weight: 700; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.pill {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.pill.live { background: var(--accent-soft); color: var(--accent); }
+.pill.wip { background: var(--marigold-soft); color: var(--marigold); }
+.pill.proto { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { font-family: var(--mono); font-size: 12px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.skill h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 12px; }
+.skill ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.skill li { font-size: 14px; background: var(--bg); border-radius: 6px; padding: 3px 10px; }
+
+/* Experience */
+.timeline { position: relative; display: grid; gap: 32px; padding-left: 28px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.job { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; }
+.job::before {
+  content: ""; position: absolute; left: -28px; top: 7px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--accent);
+}
+.job .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; }
+.job h3 { font-size: 22px; font-weight: 700; }
+.job .org { color: var(--muted); margin-bottom: 8px; }
+.job ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* Contact */
+.contact {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--hero-bg); color: var(--hero-ink); border-radius: 20px; padding: 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center;
+}
+.contact::before {
+  content: ""; position: absolute; z-index: -1; width: 380px; height: 380px; border-radius: 50%;
+  background: #0f7a63; filter: blur(80px); opacity: .5; right: -100px; top: -120px;
+}
+.contact h2 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 18px; }
+.contact .label { color: var(--hero-muted); min-width: 56px; }
+.rows { display: grid; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.row .val { font-family: var(--mono); font-size: 16px; user-select: all; word-break: break-all; color: var(--hero-ink); }
+.copy {
+  font: 600 13px var(--body); padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  background: transparent; color: var(--hero-ink); border: 1px solid rgba(238, 245, 242, .4);
+}
+.copy:hover { border-color: var(--hero-accent); color: var(--hero-accent); }
+.mini { width: 150px; border-radius: 80px 80px 14px 14px; overflow: hidden; border: 3px solid var(--hero-accent); }
+.mini img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 18%; }
+footer { padding-block: 32px 48px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .portrait { width: min(78%, 320px); order: -1; }
+  .featured { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 560px) {
+  .navlinks { display: none; }
+  .skills { grid-template-columns: 1fr; }
+  .featured > div, .contact { padding: 24px; }
+  .contact { grid-template-columns: 1fr; }
+  .mini { display: none; }
+  .chip.c1 { left: -6%; } .chip.c2 { right: -6%; } .chip.c3 { left: 0; }
+}
+
+/* ---------- Motion ---------- */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { --ang: 360deg; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-40px, 30px); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes glow {
+    0%, 22% { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); transform: translateX(4px); }
+    30%, 100% { border-color: var(--line); box-shadow: none; transform: none; }
+  }
+
+  .hero h1 .line > span { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .hero h1 .line:nth-child(2) > span { animation-delay: .12s; }
+  .status, .role, .lede, .cta-row, .facts { animation: fadeUp .7s ease both; }
+  .role { animation-delay: .3s; } .lede { animation-delay: .4s; } .cta-row { animation-delay: .5s; } .facts { animation-delay: .6s; }
+  .portrait { animation: fadeUp .9s .25s ease both; }
+  .frame { animation: spin 8s linear infinite; }
+  .chip { animation: float 5s ease-in-out infinite; }
+  .chip.c2 { animation-delay: -1.6s; } .chip.c3 { animation-delay: -3.2s; }
+  .dot::after { animation: pulse 1.8s ease-out infinite; }
+  .hero::before { animation: drift 14s ease-in-out infinite; }
+  .role .caret { animation: blink 1s steps(1) infinite; }
+
+  .btn { transition: transform .2s, border-color .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover .arr { transform: translateX(4px); transition: transform .2s; }
+  .card, .skill { transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
+  .card:hover, .skill:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--accent); }
+  .card::before { transition: opacity .3s; }
+  .card:hover::before { opacity: 1; }
+  .copy { transition: color .15s, border-color .15s; }
+
+  .step { animation: glow 8s ease-in-out infinite; }
+  .step:nth-of-type(2) { animation-delay: 2s; }
+  .step:nth-of-type(3) { animation-delay: 4s; }
+  .step:nth-of-type(4) { animation-delay: 6s; }
+
+  @supports (animation-timeline: view()) {
+    .reveal { animation: fadeUp linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="top">
+      <a class="mark" href="#">obi<span>.</span>dev</a>
+      <div class="navlinks">
+        <a href="#featured">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="Emmanuel_Obi_Professional_CV.pdf" download>Download CV</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="status"><span class="dot"></span>Available for work · Remote</span>
+        <h1><span class="line"><span>Obi</span></span><span class="line"><span>Emmanuel</span></span></h1>
+        <p class="role">I build <span class="rot" id="rot">AI features</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede">Software developer and IT Analyst in Lagos. I work in Python, JavaScript and TypeScript, and I have spent six years supporting IT at a secondary school, turning what non-technical people need into software that works for them.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">See my work <span class="arr">→</span></a>
+          <a class="btn" href="https://github.com/obi2334" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/obi-emmanuel-551b57184" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="Emmanuel_Obi_Professional_CV.pdf" download>Download CV <span class="arr">↓</span></a>
+        </div>
+        <ul class="facts">
+          <li><strong>6 yrs</strong>IT and software development</li>
+          <li><strong>5</strong>projects built and in progress</li>
+          <li><strong>86.54%</strong>CS402, Miva Open University</li>
+        </ul>
+      </div>
+      <div class="portrait">
+        <div class="frame"><img src="obi-photo.jpg" alt="Portrait of Obi Emmanuel in glasses and a cream shirt"></div>
+        <span class="chip c1"><b>&gt;</b> Python · FastAPI</span>
+        <span class="chip c2"><b>●</b> LLM workflows</span>
+        <span class="chip c3"><b>★</b> Node.js · React</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="featured">
+    <div class="sec-head reveal"><h2>Featured AI project</h2><span class="label">Ongoing</span></div>
+    <article class="featured reveal">
+      <div>
+        <span class="label">Full-stack developer</span>
+        <h3>Secure AI Exam Proctoring</h3>
+        <p>Schools running computer-based exams struggle to supervise every candidate fairly. This system watches for warning signs during an exam and passes them to a person to decide.</p>
+        <ul class="pfl">
+          <li>Monitors posture, camera and microphone activity during exam sessions</li>
+          <li>Asynchronous AI workflows flag suspicious behaviour for review</li>
+          <li>Role-based access so only authorised staff can view sessions and flags</li>
+          <li>Cloud database and session management</li>
+        </ul>
+        <div class="links" style="margin-bottom:12px"><a href="https://verified-exam.web.app/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/obi2334/verified-exam" target="_blank" rel="noopener">Source ↗</a></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LLM / AI workflows</span><span class="tag">Async</span><span class="tag">Cloud DB</span><span class="tag">RBAC</span></div>
+      </div>
+      <div class="flow" aria-label="How a flag moves through the system">
+        <span class="label">How a flag moves</span>
+        <div class="step"><b>01</b>Candidate starts an exam session</div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>02</b>Camera, mic and posture signals captured</div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>03</b>AI workflow scores activity and raises a flag</div>
+        <div class="arrow">↓</div>
+        <div class="step"><b>04</b>Authorised reviewer sees the flag and decides</div>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head reveal"><h2>Projects</h2><span class="label">Live · In progress · Prototype</span></div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-top"><span class="label">EdTech · 2026</span><span class="pill live">Live demo</span></div>
+        <h3>OLASS Study Hub</h3>
+        <p>A multi-class study app with lessons, quizzes, adaptive practice and SS3 WAEC/NECO CBT preparation, plus a separate teacher portal for classes, content uploads, quizzes and grades.</p>
+        <div class="links">
+          <a href="https://olass-study-hub.vercel.app" target="_blank" rel="noopener">Student demo ↗</a>
+          <a href="https://olass-study-hub.vercel.app/teacher-portal.html" target="_blank" rel="noopener">Teacher portal ↗</a>
+          <a href="https://github.com/obi2334/olass-study-hub" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Vercel</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="label">Marketplace</span><span class="pill live">Live demo</span></div>
+        <h3>Skillora</h3>
+        <p>Connects customers with skilled professionals and local tradespeople: search services, compare providers, request work, message and book. Includes an admin dashboard and a background notification queue.</p>
+        <div class="links"><a href="https://skillora-1-so7o.onrender.com/" target="_blank" rel="noopener">Live app ↗</a></div>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">MongoDB</span><span class="tag">REST</span><span class="tag">Redis/BullMQ</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="label">Sports</span><span class="pill live">Live demo</span></div>
+        <h3>NaijaBet</h3>
+        <p>A sports betting app with a Node.js back end, authentication, cloud database, API data pipelines, validation middleware and database schemas.</p>
+        <div class="links"><a href="https://naija-bet-phi.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/obi2334/NaijaBet" target="_blank" rel="noopener">Source ↗</a></div>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Railway</span><span class="tag">Vercel</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="label">EdTech · 2026</span><span class="pill proto">Prototype</span></div>
+        <h3>Imo School Apps</h3>
+        <p>Separate role-specific apps for students, teachers and parents, each with its own school dashboard and workflows. Previews run on sample data.</p>
+        <div class="links"><a href="https://github.com/obi2334/School-app" target="_blank" rel="noopener">Source ↗</a></div>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Role-based UI</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal"><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill reveal"><h3>Languages</h3><ul><li>Python</li><li>JavaScript</li><li>TypeScript</li></ul></div>
+      <div class="skill reveal"><h3>AI</h3><ul><li>LLM orchestration</li><li>Prompt engineering</li><li>Agentic workflows</li><li>RAG / document search</li></ul></div>
+      <div class="skill reveal"><h3>Back end</h3><ul><li>FastAPI</li><li>Pydantic</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>Auth and RBAC</li></ul></div>
+      <div class="skill reveal"><h3>Front end</h3><ul><li>React</li><li>HTML5</li><li>CSS3</li></ul></div>
+      <div class="skill reveal"><h3>Data</h3><ul><li>SQL</li><li>MongoDB</li><li>Schema design</li></ul></div>
+      <div class="skill reveal"><h3>Tools</h3><ul><li>Git</li><li>GitHub</li><li>Vercel</li><li>Railway</li><li>PowerShell</li></ul></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head reveal"><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="when">Current</div>
+        <div>
+          <h3>Software Developer</h3>
+          <div class="org">Independent</div>
+          <ul>
+            <li>Build and deploy full-stack web apps and APIs with FastAPI, Node.js, Express.js and React</li>
+            <li>Build AI features with LLM APIs, including async workflows that flag issues for human review</li>
+            <li>Turn written requirements into working features, with Git version control and live demos for review</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">Current · 6 years</div>
+        <div>
+          <h3>IT Analyst &amp; Software Developer</h3>
+          <div class="org">Our Lady of Apostles Secondary School</div>
+          <ul>
+            <li>Support day-to-day IT operations for staff and students</li>
+            <li>Gather requirements from teachers and build software for the school, including the OLASS Study Hub and teacher portal</li>
+            <li>Manage user accounts, access permissions and credentials to keep school data secure</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">In progress</div>
+        <div>
+          <h3>BSc Computer Science</h3>
+          <div class="org">Miva Open University · 200 level</div>
+          <ul><li>CS101: 82% · CS402: 86.54%</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact reveal">
+      <div>
+        <h2>Let's build something useful.</h2>
+        <div class="rows">
+          <div class="row"><span class="label">Email</span><span class="val" id="email">obiemmanuelndubuisi@gmail.com</span><button class="copy" type="button" data-target="email">Copy</button></div>
+          <div class="row"><span class="label">Phone</span><span class="val" id="phone">+234 903 386 6308</span><button class="copy" type="button" data-target="phone">Copy</button></div>
+          <div class="row"><span class="label">GitHub</span><a class="val" href="https://github.com/obi2334" target="_blank" rel="noopener">github.com/obi2334</a></div>
+        </div>
+        <div class="cta-row" style="margin-top:24px"><a class="btn primary" href="Emmanuel_Obi_Professional_CV.pdf" download>Download my CV <span class="arr">↓</span></a></div>
+      </div>
+      <div class="mini"><img src="obi-photo.jpg" alt=""></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>© 2026 Obi Emmanuel</span><span>Yaba, Lagos, Nigeria</span></footer>
+
+<script>
+// Rotating role text with a typing effect (static text shown if motion is reduced)
+(function () {
+  var el = document.getElementById("rot");
+  var words = ["AI features", "back-end APIs", "full-stack web apps", "tools for schools"];
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var i = 0;
+  function type(word, n, cb) {
+    el.textContent = word.slice(0, n);
+    if (n < word.length) setTimeout(function () { type(word, n + 1, cb); }, 55);
+    else setTimeout(cb, 1800);
+  }
+  function erase(cb) {
+    var t = el.textContent;
+    if (t.length) { el.textContent = t.slice(0, -1); setTimeout(function () { erase(cb); }, 30); }
+    else cb();
+  }
+  function next() { i = (i + 1) % words.length; erase(function () { type(words[i], 1, next); }); }
+  setTimeout(next, 2400);
+})();
+
+// Spotlight that follows the cursor on project cards
+document.querySelectorAll(".card").forEach(function (card) {
+  card.addEventListener("pointermove", function (e) {
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+
+// Copy buttons
+document.querySelectorAll(".copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.dataset.target);
+    var text = el.textContent.trim();
+    var reset = function () { setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected"; reset();
+    };
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied"; reset(); }, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
